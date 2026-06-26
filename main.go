@@ -35,10 +35,13 @@ func main() {
 	r.POST("/signup", controllers.SignUp)
 	r.POST("/login", controllers.Login)
 	r.GET("/validate", middleware.ValidateToken, controllers.Validate)
-	r.POST("/todos", controllers.GetTodos)
+	r.GET("/todos", controllers.GetTodos)
+	r.POST("/todos", controllers.CreateTodos)
 	r.GET("/todos/:id", controllers.ShowTodo)
 	r.DELETE("/todos/:id", controllers.DeleteTodo)
 	r.PATCH("/todos/:id", controllers.UpdateTodo)
+	r.GET("/categories", controllers.GetCategories)
+	r.POST("/categories", controllers.CreateCategories)
 	r.Run()
 }
 

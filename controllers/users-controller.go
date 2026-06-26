@@ -7,14 +7,14 @@ import (
 	"net/http"
 	"os"
 	"time"
-
+	"strings"
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt"
 	"golang.org/x/crypto/bcrypt"
 )
 
 func SignUp(c *gin.Context) {
-	var Body models.AuthInput
+	var Body models.RegInput
 	// Create the body to store the request
 
 	if c.Bind(&Body) != nil {
@@ -35,7 +35,10 @@ func SignUp(c *gin.Context) {
 		return
 	}
 	// Create the user
-	user := models.User{Email: Body.Email, Password: string(hash)}
+	names := strings.Split(Body.Fullname, " ")
+
+	user := models.User{Email: Body.Email, Password: string(hash), 
+		                FirstName: names[0], LastName: names[1]}
 
 	result := initializers.DB.Create(&user)
 

@@ -6,13 +6,30 @@ import (
     "momentum-backend/initializers"
 	"github.com/gin-gonic/gin"
 )
-func GetTodos(c *gin.Context) {
-    var body models.Todo
 
-    if c.ShouldBindJSON(&body) != nil {
+func GetTodos(c *gin.Context) {
+    var todos []models.Todo
+
+    if err := initializers.DB.Find(&todos).Error; err != nil {
+        c.JSON(http.StatusNotFound, gin.H{
+            "error": "Todos not found",
+            "reason": err.Error(),
+        })
+        return
+    }
+    c.JSON(http.StatusOK, todos)
+}
+
+
+
+func CreateTodos(c *gin.Context) {
+    var body models.Todos
+
+   if err :=  c.ShouldBindJSON(&body); err != nil {
         c.JSON(http.StatusBadRequest, gin.H{
             "error": "Request body malformed",
-        })
+            "reason": err.Error(),
+        },)
         return
     }
 
@@ -20,6 +37,8 @@ func GetTodos(c *gin.Context) {
         Name: body.Name,
         DateDue: body.DateDue,
         Completed: body.Completed,
+        Description: body.Description,
+        Priority: body.Priority,
         DependentOn: body.DependentOn,
     }
 
@@ -59,6 +78,8 @@ func UpdateTodo(c *gin.Context) {
 
     todo.Name = body.Name
     todo.DateDue = body.DateDue
+    todo.Description = body.Description
+    todo.Priority = body.Priority
     todo.DependentOn = body.DependentOn
     todo.Completed = body.Completed
 
