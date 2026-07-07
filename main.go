@@ -42,6 +42,7 @@ func main() {
 	r.PATCH("/todos/:id", controllers.UpdateTodo)
 	r.GET("/categories", controllers.GetCategories)
 	r.POST("/categories", controllers.CreateCategories)
+	r.DELETE("/categories/:id", controllers.DeleteCategory)
 	r.Run()
 }
 

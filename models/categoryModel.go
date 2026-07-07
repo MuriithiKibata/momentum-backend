@@ -7,4 +7,5 @@ import (
 type Category struct {
 	gorm.Model
 	Name string
+	Todos []Todo
 }

@@ -14,4 +14,6 @@ type Todo struct {
 	Completed bool `gorm:"default:false"`
 	DependentOn *uint
 	Dependency *Todo `gorm:"foreignKey:DependentOn"`
+	CategoryID *uint
+	Category *Category
 }
