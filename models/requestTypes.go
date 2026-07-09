@@ -1,5 +1,9 @@
 package models
-import "time"
+
+import (
+	"time"
+
+)
 type AuthInput struct {
     Email    string `json:"email" binding:"required"`
     Password string `json:"password" binding:"required"`
@@ -18,6 +22,7 @@ type Todos struct {
     Completed bool `json:"completed"`
     Description *string `json:"description"`
     Priority string `json:"priority"`
+    CategoryID int ` json:"category"`
     DependentOn *uint
 }
 

@@ -7,10 +7,13 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+
+
 func GetTodos(c *gin.Context) {
+
     var todos []models.Todo
 
-    if err := initializers.DB.Find(&todos).Error; err != nil {
+    if err := initializers.DB.Where("completed = ?", false).Find(&todos).Error; err != nil {
         c.JSON(http.StatusNotFound, gin.H{
             "error": "Todos not found",
             "reason": err.Error(),
@@ -39,6 +42,7 @@ func CreateTodos(c *gin.Context) {
         Completed: body.Completed,
         Description: body.Description,
         Priority: body.Priority,
+        CategoryID: body.CategoryID,
         DependentOn: body.DependentOn,
     }
 
@@ -124,4 +128,43 @@ func DeleteTodo(c *gin.Context) {
     }
 
     c.JSON(http.StatusAccepted, gin.H{"message": "Todo successfully removed"})
+}
+
+
+
+func CompleteTodos(c *gin.Context) {
+
+        type CompleteRequest struct {
+    ID uint `json:"todo_id"`
+}
+
+
+  var body CompleteRequest
+    if err := c.ShouldBindJSON(&body); err != nil {
+        c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request"})
+        return
+    }
+
+    var todo models.Todo
+
+    if err := initializers.DB.First(&todo, body.ID).Error; err != nil {
+        c.JSON(http.StatusNotFound, gin.H{"error": "Todo not found"})
+        return
+    }
+
+    newStatus := !todo.Completed
+
+    if err := initializers.DB.Model(&todo).Select("Completed").Updates(models.Todo{Completed: newStatus}).Error; err != nil {
+        c.JSON(http.StatusInternalServerError, gin.H{
+            "error": "A server error occured",
+            "reason": err.Error(),
+        })
+        return
+    }
+
+    c.JSON(http.StatusOK, gin.H{
+        "message": "Todo Completed",
+    
+    })
+
 }

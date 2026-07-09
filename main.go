@@ -40,6 +40,7 @@ func main() {
 	r.GET("/todos/:id", controllers.ShowTodo)
 	r.DELETE("/todos/:id", controllers.DeleteTodo)
 	r.PATCH("/todos/:id", controllers.UpdateTodo)
+	r.PATCH("/todos/complete", controllers.CompleteTodos)
 	r.GET("/categories", controllers.GetCategories)
 	r.POST("/categories", controllers.CreateCategories)
 	r.DELETE("/categories/:id", controllers.DeleteCategory)
